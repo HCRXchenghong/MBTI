@@ -59,7 +59,14 @@ const animalEmoji = {
   猩猩: '🦍', 鬣狗: '🐕', 乌龟: '🐢', 大象: '🐘', 猫头鹰: '🦉', 猫咪: '🐱', 海豹: '🦭', 犀牛: '🦏'
 }
 
-const shuffle = (items) => [...items].sort(() => Math.random() - 0.5)
+const shuffle = (items) => {
+  const copy = [...items]
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[copy[i], copy[j]] = [copy[j], copy[i]]
+  }
+  return copy
+}
 const emptyScores = () => Object.fromEntries(Object.keys(animalProfiles).map((name) => [name, 0]))
 
 const RESULT_CACHE_KEY = 'mbti.result.v2'
@@ -232,6 +239,8 @@ function TestPage({ session, onBack, onFinish }) {
   const [current, setCurrent] = useState(0)
   const [answers, setAnswers] = useState({})
   const [exitOpen, setExitOpen] = useState(false)
+  const [elapsed, setElapsed] = useState(0)
+  const startedAt = useRef(Date.now())
   const question = session[current]
   const selected = answers[question.id]
   const answeredCount = session.reduce((count, item) => count + (answers[item.id] !== undefined ? 1 : 0), 0)
@@ -240,6 +249,15 @@ function TestPage({ session, onBack, onFinish }) {
   const isLast = current === session.length - 1
   const allAnswered = answeredCount === session.length
   const canContinue = isLast ? (allAnswered && selected !== undefined) : selected !== undefined
+  const overTime = elapsed > 180
+  const clockText = `${String(Math.floor(elapsed / 60)).padStart(2, '0')}:${String(elapsed % 60).padStart(2, '0')}`
+
+  useEffect(() => {
+    const tick = () => setElapsed(Math.floor((Date.now() - startedAt.current) / 1000))
+    tick()
+    const timer = setInterval(tick, 1000)
+    return () => clearInterval(timer)
+  }, [])
 
   const choose = (index) => setAnswers((prev) => ({ ...prev, [question.id]: index }))
   const next = () => {
@@ -263,6 +281,9 @@ function TestPage({ session, onBack, onFinish }) {
     <header className="test-head">
       <button className="icon-btn" aria-label="退出测试" onClick={requestExit}><Icon name="back" /></button>
       <b>MBTI 测试</b>
+      <span className={`test-timer ${overTime ? 'over' : 'ok'}`} role="timer" aria-label={`已用时 ${clockText}${overTime ? '，已超过三分钟' : ''}`}>
+        <Icon name="clock" size={13} />{clockText}
+      </span>
       <span className="test-count">已答 {answeredCount} / {session.length}</span>
     </header>
     <nav className="test-nav" aria-label="题目导航">

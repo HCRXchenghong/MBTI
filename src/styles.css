@@ -120,7 +120,11 @@ h1, h2, p { margin: 0; }
 .test { background: #f7f8fa; }
 .test-head { flex: none; display: flex; align-items: center; gap: 10px; height: calc(52px + env(safe-area-inset-top)); padding: calc(env(safe-area-inset-top)) 14px 0; background: #fff; }
 .test-head b { font-size: 16px; font-weight: 680; letter-spacing: -.015em; }
-.test-count { margin-left: auto; padding: 4px 10px; border-radius: 999px; background: #f2f4f7; color: #475467; font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.test-timer { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.test-timer.ok { background: #ecfdf3; color: #067647; }
+.test-timer.over { background: #fef3f2; color: #b42318; }
+.test-timer svg { width: 13px; height: 13px; }
+.test-count { padding: 4px 10px; border-radius: 999px; background: #f2f4f7; color: #475467; font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .test-progress { flex: none; height: 4px; background: #eef1f6; overflow: hidden; }
 .test-progress span { display: block; height: 100%; border-radius: 0 999px 999px 0; background: var(--brand); transition: width .25s ease; }
 .test-nav { flex: none; display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; padding: 4px 14px 10px; background: #fff; }
@@ -277,6 +281,8 @@ h1, h2, p { margin: 0; }
 
   .test-head { height: 64px; padding: 0 28px; }
   .test-head b { font-size: 19px; }
+  .test-timer { min-height: 34px; padding: 5px 11px; gap: 5px; font-size: 13px; }
+  .test-timer svg { width: 15px; height: 15px; }
   .test-count { padding: 6px 12px; font-size: 13px; }
   .test-nav { grid-template-columns: repeat(20, 1fr); gap: 5px; padding: 6px 28px 12px; }
   .test-nav button { height: 38px; border-radius: 9px; font-size: 13px; }
