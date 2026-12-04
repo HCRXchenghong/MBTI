@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.pnpm-store/
+qa/
+deploy/
+tools/pw/
+tools/pylibs/
+.DS_Store
+*.log
