@@ -2,7 +2,7 @@
 
 一个手机和平板优先的 20 题 MBTI 动物人格测试，使用 React 18 + Vite 构建，无 UI 框架。
 
-线上地址：**https://mbti.hcrx.ltd**
+线上地址 [MBTI 测试](https://mbti.hcrx.ltd/mbti/)
 
 ## 功能
 
@@ -32,6 +32,7 @@ pnpm preview
 - `src/main.jsx`：题目、计分、页面与分享海报
 - `src/styles.css`：移动端 / 平板响应式样式
 - `public/qr/`：测试链接二维码（SVG、PNG）
+- `public/share/` 保存版本化的微信分享封面和图标
 - `tools/generate_qr.py`：二维码生成脚本（需要 `segno`）
 
 ## 数据与缓存
@@ -41,10 +42,13 @@ pnpm preview
 - 答题过程不保存，刷新答题页会重新开始
 - 二维码指向：`https://mbti.hcrx.ltd`
 
+## 部署
+
+将 `pnpm build` 生成的 `dist/` 发布为静态站点。线上服务将 `/` 跳转到 `/mbti/`，保留查询参数，并在 `/mbti/` 返回 `index.html`。分享封面由 `/share/` 下的静态文件提供。服务器配置由线上环境管理。
+
 ## 说明
 
 - 结果中的 MBTI 类型来自文档的动物人格映射，不是四维独立计分
-- 部署与服务器配置不包含在公开仓库中
 
 ## License
 
